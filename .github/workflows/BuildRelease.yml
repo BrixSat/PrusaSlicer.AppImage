@@ -24,6 +24,7 @@ jobs:
     #timeout-minutes: 180
     env:
       VERSION: ${{ inputs.version }}
+      MAIL_USER: ${{ secrets.MAIL_USER }}
     steps:
     - name: Build release ${{ inputs.version }}
       run: |
@@ -93,11 +94,14 @@ jobs:
       run: echo "BUILD_TIME=$(date -u +'%Y-%m-%d %H:%M:%S')" >> $GITHUB_ENV
 
     - name: Send success mail
-      if: success()
+      # Optional: runs only when the MAIL_USER and MAIL_PASS secrets are set
+      # (plus MAIL_SERVER / MAIL_PORT if the account is not on web.de)
+      if: success() && env.MAIL_USER != ''
+      continue-on-error: true
       uses: dawidd6/action-send-mail@v18
       with:
-        server_address: smtp.web.de
-        server_port: 587
+        server_address: ${{ secrets.MAIL_SERVER || 'smtp.web.de' }}
+        server_port: ${{ secrets.MAIL_PORT || 587 }}
         username: ${{ secrets.MAIL_USER }}
         password: ${{ secrets.MAIL_PASS }}
         subject: ✅ PrusaSlicer.AppImage Build for Version ${{ env.VERSION }} erfolgreich
