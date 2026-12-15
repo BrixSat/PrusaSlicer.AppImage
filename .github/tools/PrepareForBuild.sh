@@ -24,3 +24,10 @@ test -r ./deps/download/GMP/gmp-6.2.1.tar.bz2 || cp $TOOLS_DIR/gmp-6.2.1.tar.bz2
 #test -r ./deps/download/GMP/gmp-6.2.1.tar.bz2 || curl -o ./deps/download/GMP/gmp-6.2.1.tar.bz2 https://ftp.gnu.org/gnu/gmp/gmp-6.2.1.tar.bz2
 
 
+# Add contributor to the About window
+ABOUT_CPP=src/slic3r/GUI/AboutDialog.cpp
+if grep -q "Vojtech Bubnik and numerous others" "$ABOUT_CPP"; then
+  sed -i "s/Vojtech Bubnik and numerous others/Vojtech Bubnik, César Araújo and numerous others/" "$ABOUT_CPP"
+else
+  echo "::warning::Contributors line not found in $ABOUT_CPP, About window not patched"
+fi

@@ -14,7 +14,7 @@ env:
   GH_TOKEN: ${{ github.token }}
 jobs:
   linux:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04  # ubuntu-latest (26.04: CMake 4.2, GCC 15) breaks the Boost and OpenSSL deps builds
     #timeout-minutes: 180
     steps:
     - name: Setup Env
